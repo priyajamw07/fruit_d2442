@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat with Assistant — SmartBot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1320; --accent:#7c5cff; --muted:#9aa4b2; --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; background: linear-gradient(180deg,#071024 0%, #0f1724 100%); color:#e6eef8; min-height:100vh;}
+    .container{max-width:1100px;margin:48px auto;padding:28px}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#4fb6ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:22px;box-shadow:0 6px 30px rgba(124,92,255,0.18)}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:6px}
+
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:22px;box-shadow: 0 8px 30px rgba(2,6,23,0.6);}
+
+    .features{display:grid;gap:14px}
+    .feature{display:flex;gap:12px;align-items:flex-start}
+    .badge{width:44px;height:44px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:600}
+    .feature h4{margin:0;font-size:15px}
+    .feature p{margin:4px 0 0;color:var(--muted);font-size:13px}
+
+    .chat-column{display:flex;flex-direction:column;height:640px}
+    .chat-preview{flex:1;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center; color:var(--muted);font-size:14px;padding:18px;}
+    .cta{display:flex;gap:10px;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;font-weight:600;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#4fb6ff);color:#081020;box-shadow:0 8px 24px rgba(124,92,255,0.18)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    footer{margin-top:26px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:980px){.grid{grid-template-columns:1fr}; .chat-column{height:520px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">SB</div>
+      <div>
+        <h1>SmartBot — Your friendly assistant</h1>
+        <p class="lead">Ask questions, get help with orders, and discover features — powered by IBM Watson Assistant.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h3 style="margin-top:0">Why SmartBot?</h3>
+        <div class="features">
+          <div class="feature">
+            <div class="badge">AI</div>
+            <div>
+              <h4>24/7 assistance</h4>
+              <p>Get instant answers anytime — orders, support, or general info.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="badge">⚡</div>
+            <div>
+              <h4>Fast responses</h4>
+              <p>Designed for quick, helpful conversations with context awareness.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="badge">🔄</div>
+            <div>
+              <h4>Seamless handoff</h4>
+              <p>Easily escalate to a human agent when needed.</p>
+            </div>
+          </div>
+
+          <div class="feature">
+            <div class="badge">🔐</div>
+            <div>
+              <h4>Secure</h4>
+              <p>Built with industry-grade security practices for user data.</p>
+            </div>
+          </div>
+        </div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+        <h3 style="margin-bottom:8px">Quick start</h3>
+        <ol style="color:var(--muted);padding-left:18px">
+          <li>Click "Open Chat" to launch the assistant.</li>
+          <li>Try messages like: <code>"Hi"</code>, <code>"Track my order"</code>, or <code>"I want a refund"</code>.</li>
+          <li>Use the control in the chat window to escalate to a human agent.</li>
+        </ol>
+
+        <div class="cta">
+          <button class="btn btn-primary" id="open-chat">Open Chat</button>
+          <button class="btn btn-ghost" id="hide-chat">Hide Chat</button>
+        </div>
+
+        <footer>
+          Note: This demo embeds IBM Watson Assistant. Your integration ID and instance region are configured in the script.
+        </footer>
+      </div>
+
+      <aside class="card chat-column">
+        <div class="chat-preview" id="chat-preview">
+          Chat preview — your assistant will appear here once loaded.
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end">
+          <small style="color:var(--muted)">Powered by Watson Assistant</small>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Watson Assistant embed script (as requested) -->
+  <script>
+    window.watsonAssistantChatOptions = {
+      integrationID: "7f4ca4ca-507f-46ea-bcf3-e642a220ebfd", // The ID of this integration.
+      region: "eu-de", // The region your integration is hosted in.
+      serviceInstanceID: "79467922-f897-4c6f-8586-2e70d93e0e86", // The ID of your service instance.
+      onLoad: async (instance) => { await instance.render(); }
+    };
+    setTimeout(function(){
+      const t=document.createElement('script');
+      t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/" + (window.watsonAssistantChatOptions.clientVersion || 'latest') + "/WatsonAssistantChatEntry.js";
+      document.head.appendChild(t);
+    });
+  </script>
+
+  <script>
+    // Lightweight controls to open/hide the chat (works when Watson script has rendered)
+    document.getElementById('open-chat').addEventListener('click', () => {
+      if (window.watsonAssistantChatOptions && window.watsonAssistantChatOptions.onLoad) {
+        // The render() call in onLoad should already open the chat; this helps if minimized.
+        // If the instance exposes an API, you could call it here (varies by Watson SDK version).
+        document.getElementById('chat-preview').textContent = 'Opening chat...';
+      }
+    });
+
+    document.getElementById('hide-chat').addEventListener('click', () => {
+      // There is no standard API to hide the widget across versions — advise user to use Watson's UI controls.
+      document.getElementById('chat-preview').textContent = 'Chat hidden — use the Watson widget button to re-open.';
+    });
+  </script>
+</body>
+</html>
